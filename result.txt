@@ -1,0 +1,32 @@
+=== myinit test ===
+
+rm -f myinit
+gcc -Wall -Wextra -O2 -o myinit myinit.c
+Starting myinit with config1...
+Checking if 3 child processes are running...
+proc1: 1, proc2: 1, proc3: 1
+PASSED: 3 children running
+
+Killing proc2...
+Checking if proc2 restarted...
+proc2 count: 1
+PASSED: proc2 restarted
+
+Replacing config with one-child config and sending SIGHUP...
+Checking only proc1 is running...
+proc1=1 proc2=0 proc3=0
+PASSED: only proc1 running after SIGHUP
+
+=== Log file analysis ===
+[2026-05-10 17:47:22] myinit started, PID 527
+[2026-05-10 17:47:22] Loaded 3 config lines
+[2026-05-10 17:47:22] Spawned process 0 (/tmp/myinit_test/proc1) with PID 529
+[2026-05-10 17:47:22] Spawned process 1 (/tmp/myinit_test/proc2) with PID 530
+[2026-05-10 17:47:22] Spawned process 2 (/tmp/myinit_test/proc3) with PID 531
+[2026-05-10 17:47:24] Child 530 (config 1) killed by signal 15, restarting
+[2026-05-10 17:47:24] Spawned process 1 (/tmp/myinit_test/proc2) with PID 543
+[2026-05-10 17:47:26] Received SIGHUP, reloading config
+[2026-05-10 17:47:26] Loaded 1 config lines
+[2026-05-10 17:47:26] Spawned process 0 (/tmp/myinit_test/proc1) with PID 550
+
+PASSED: log contains expected events
